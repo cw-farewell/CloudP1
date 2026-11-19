@@ -134,6 +134,16 @@ data:
             annotations:
               summary: "黑盒探测失败，用户路径不可用"
               description: "最近 30 秒内，对 /todos 的探测始终不是 2xx。"
+          # 黑盒探测器自身失联：probe_success 系列整体消失。
+          # 它挂掉不会表现为 probe_success=0，而是完全没有数据，所以必须用 absent()。
+          - alert: TodoApiBlackboxProbeStale
+            expr: absent(probe_success{job="blackbox-todo-api"})
+            for: 1m
+            labels:
+              severity: warning
+            annotations:
+              summary: "黑盒探测没有数据"
+              description: "最近 1 分钟拿不到任何 probe_success，可能是 blackbox-exporter 不可用或抓取中断。"
           - alert: TodoApiHigh5xxRate
             expr: |
               (

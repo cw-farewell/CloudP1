@@ -188,3 +188,29 @@ kubectl get endpoints todo-api -n cloudp1
 
 另外第 6 块原来统计所有路径，包含探针。探针每秒都在跑，图上永远有一条 0.8 req/s 的线，
 看着像业务在跑，其实一条业务请求都没有。现在只统计业务路径。
+
+## 黑盒探测器自身的告警（2026-11-19）
+
+黑盒探测器是"监控的监控"，它挂掉时 `probe_success` 不会变成 0，而是整条序列消失。
+所以规则必须用 `absent()`：
+
+```yaml
+- alert: TodoApiBlackboxProbeStale
+  expr: absent(probe_success{job="blackbox-todo-api"})
+  for: 1m
+  severity: warning
+```
+
+实测（把 `blackbox-exporter` 副本改 0）：
+
+| 指标 | 数值 |
+|---|---|
+| 注入 → pending | 20.4 秒 |
+| 注入 → firing | 71 到 90.5 秒（两次测量，取决于规则评估相位） |
+| 恢复 → 解除 | 30.2 秒 |
+
+**边界**：Prometheus 自己挂掉时，这套规则同样不响，因为告警评估也停了。
+真正的"监控的监控"需要外部系统（另一台机器上的探测器或云监控），本地单节点做不到，
+这一点写在这里避免自我安慰。
+
+证据：`evidence/2026-11-19-0905-drill-blackbox-down/`

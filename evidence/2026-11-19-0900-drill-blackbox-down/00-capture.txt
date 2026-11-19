@@ -1,0 +1,5 @@
+﻿capture_time : 2026-11-19 09:05:38 +08:00
+context      : docker-desktop
+scenario     : 停掉 blackbox-exporter，验证 blackbox 自身失联告警
+inject_time  : 09:00:37
+recover_time : 09:03:37

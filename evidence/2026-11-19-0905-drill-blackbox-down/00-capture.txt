@@ -1,0 +1,10 @@
+﻿capture_time : 2026-11-19 09:11:19 +08:00
+context      : docker-desktop
+scenario     : 停掉 blackbox-exporter，验证探测器自身失联告警
+inject_time  : 09:07:48
+pending_time : 09:08:08
+firing_time  : 09:09:18
+recover_time : 09:09:18
+clear_time   : 09:09:49
+mtte_seconds : 90.5
+note         : 上一轮同类测量得到 pending 20 秒、firing 71 秒

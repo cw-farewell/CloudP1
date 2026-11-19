@@ -25,7 +25,7 @@ param(
     [string]$Namespace = 'cloudp1',
     [string]$PrometheusUrl = '',
     [string]$GrafanaUrl = '',
-    [string[]]$ExpectedAlerts = @('TodoApiScrapeAvailabilityLow', 'TodoApiHigh5xxRate', 'TodoApiTargetsMissing', 'TodoApiBlackboxProbeFailing'),
+    [string[]]$ExpectedAlerts = @('TodoApiScrapeAvailabilityLow', 'TodoApiHigh5xxRate', 'TodoApiTargetsMissing', 'TodoApiBlackboxProbeFailing', 'TodoApiBlackboxProbeStale'),
     [int]$ExpectedPanels = 7
 )
 
