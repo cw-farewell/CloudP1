@@ -66,6 +66,18 @@ spec:
             limits:
               cpu: 500m
               memory: 512Mi
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchExpressions:
+                    - key: app
+                      operator: In
+                      values:
+                        - todo-api
+                topologyKey: kubernetes.io/hostname
 ---
 # Service 为两个 API Pod 提供单一集群内入口，并按标签选择就绪的后端 Pod。
 apiVersion: v1
