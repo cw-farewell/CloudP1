@@ -81,7 +81,8 @@ data:
           - source_labels: [__meta_kubernetes_pod_name]
             target_label: pod
           - source_labels: [__meta_kubernetes_namespace]
-            target_label: namespace      # 黑盒探测：不问应用"你好不好"，直接走业务路径问"能不能用"。
+            target_label: namespace
+      # 黑盒探测：不问应用"你好不好"，直接走业务路径问"能不能用"。
       # 每 5 秒一次，比应用指标抓取更密，用来把发现耗时压到秒级。
       - job_name: blackbox-todo-api
         metrics_path: /probe
